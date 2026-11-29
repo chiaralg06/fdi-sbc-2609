@@ -9,3 +9,17 @@ dependencies = [
     "loguru",
     "pyparsing",
 ]
+
+[project.scripts]
+sbc = "sbc.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "profesor"]
+
+[tool.setuptools.packages.find]
+include = ["sbc", "sbc.*"]
+exclude = ["data", "data.*"]
