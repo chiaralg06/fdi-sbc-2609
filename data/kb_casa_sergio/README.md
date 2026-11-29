@@ -51,13 +51,14 @@ persona que lo pide desde la app (`bomba_piscina encender_por pablo`).
 tienen un orden de importancia:
 
 ```
-seguridad > perro > salud > vecinos > padres > hijo_mayor > hijo_menor > ahorro > confort > mantenimiento
+seguridad > perro > salud > vecinos > padres > hijo_mayor > hijo_menor > ahorro > confort > mantenimiento > aviso
 ```
 
 Primero, que nadie se haga daño (ni las personas ni Thor) y la salud;
 después, no molestar a los vecinos; después, lo que quiere la familia (los
-padres por delante de los hijos, y el mayor por delante del pequeño); y por
-último lo que la casa hace sola para ahorrar, estar a gusto o mantenerse.
+padres por delante de los hijos, y el mayor por delante del pequeño); después
+lo que la casa hace sola para ahorrar, estar a gusto o mantenerse; y por
+último los avisos, que nunca chocan con nada.
 Las normas de los padres son de categoría `padres`: cuentan como algo que
 piden ellos.
 

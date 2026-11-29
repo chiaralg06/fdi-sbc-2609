@@ -32,8 +32,10 @@ abrir opuesta cerrar, cerrar opuesta abrir.
 # - Después, lo que quiere la familia: los padres por delante de los hijos,
 #   y el mayor por delante del pequeño. Las normas de los padres cuentan
 #   como algo que piden los padres.
-# - Por último, lo que la casa hace sola para ahorrar, estar a gusto o
+# - Después, lo que la casa hace sola para ahorrar, estar a gusto o
 #   mantenerse.
+# - Por último, los avisos: nunca chocan con nada (no hay acción contraria
+#   a avisar), pero así también tienen su categoría.
 seguridad antes_que perro.
 perro antes_que salud.
 salud antes_que vecinos.
@@ -43,6 +45,7 @@ hijo_mayor antes_que hijo_menor.
 hijo_menor antes_que ahorro.
 ahorro antes_que confort.
 confort antes_que mantenimiento.
+mantenimiento antes_que aviso.
 
 seguridad nombre "Seguridad".
 perro nombre "Bienestar de Thor".
@@ -54,6 +57,7 @@ hijo_menor nombre "Lo quiere Pablo".
 ahorro nombre "Ahorro".
 confort nombre "Confort".
 mantenimiento nombre "Mantenimiento de la casa".
+aviso nombre "Aviso para alguien de la familia".
 
 # La categoría de cada persona está en 02_familia.sbc: cuando pide algo
 # desde la app, su petición tiene esa categoría.

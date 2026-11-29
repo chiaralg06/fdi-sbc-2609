@@ -21,7 +21,7 @@
 {"consulta": "elena puede_usar tele_sergio", "soluciones": []}
 {"consulta": "D tipo pantalla, sergio puede_usar D", "soluciones": [{"D": "consola_cine"}, {"D": "proyector_cine"}, {"D": "tele_salon"}, {"D": "tele_sergio"}]}
 {"consulta": "C mas_importante_que padres", "soluciones": [{"C": "perro"}, {"C": "salud"}, {"C": "seguridad"}, {"C": "vecinos"}]}
-{"consulta": "padres mas_importante_que C", "soluciones": [{"C": "ahorro"}, {"C": "confort"}, {"C": "hijo_mayor"}, {"C": "hijo_menor"}, {"C": "mantenimiento"}]}
+{"consulta": "padres mas_importante_que C", "soluciones": [{"C": "ahorro"}, {"C": "aviso"}, {"C": "confort"}, {"C": "hijo_mayor"}, {"C": "hijo_menor"}, {"C": "mantenimiento"}]}
 {"consulta": "seguridad mas_importante_que mantenimiento", "soluciones": [{}]}
 {"consulta": "confort mas_importante_que ahorro", "soluciones": []}
 {"consulta": "pablo categoria C", "soluciones": [{"C": "hijo_menor"}]}

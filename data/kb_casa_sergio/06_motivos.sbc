@@ -46,10 +46,10 @@ corte_programado categoria mantenimiento, corte_programado nombre "Corte del cé
 filtrado_diario categoria mantenimiento, filtrado_diario nombre "Filtrado diario de la piscina".
 
 # ---------- Avisos (no chocan con nada) ----------
-aviso_menor_piscina es_un aviso, aviso_menor_piscina nombre "Pablo está solo en la piscina".
-aviso_perro es_un aviso, aviso_perro nombre "Thor necesita que alguien vaya".
-llegada_tarde es_un aviso, llegada_tarde nombre "Un hijo llega de noche a casa".
-intento_salida es_un aviso, intento_salida nombre "Pablo ha intentado salir de noche".
-peticion_modo es_un aviso, peticion_modo nombre "Un hijo pide cambiar el modo de la casa".
-empate_padres es_un aviso, empate_padres nombre "Luis y Elena piden cosas contrarias".
-ventana_abierta es_un aviso, ventana_abierta nombre "Hay una ventana abierta con el clima encendido".
+aviso_menor_piscina categoria aviso, aviso_menor_piscina nombre "Pablo está solo en la piscina".
+aviso_perro categoria aviso, aviso_perro nombre "Thor necesita que alguien vaya".
+llegada_tarde categoria aviso, llegada_tarde nombre "Un hijo llega de noche a casa".
+intento_salida categoria aviso, intento_salida nombre "Pablo ha intentado salir de noche".
+peticion_modo categoria aviso, peticion_modo nombre "Un hijo pide cambiar el modo de la casa".
+empate_padres categoria aviso, empate_padres nombre "Luis y Elena piden cosas contrarias".
+ventana_abierta categoria aviso, ventana_abierta nombre "Hay una ventana abierta con el clima encendido".
