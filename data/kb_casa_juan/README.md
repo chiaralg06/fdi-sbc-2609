@@ -1,5 +1,9 @@
 # Base de conocimiento de Juan: un colegio mayor
 
+**Autor:** Juan Jurado Larracoechea · juanju01@ucm.es
+
+## Dominio de conocimiento
+
 La vivienda es el colegio mayor donde vivo: planta baja con todos los
 servicios (recepción, comedor, cafetería, gimnasio, pistas, lavandería y sala
 de estudio), una entreplanta de ocio (sala de juegos y sala de televisión) y
@@ -13,13 +17,21 @@ nocturno, corte del aire, visitas) y personal con turnos.
 
 ## Cómo se usa
 
+La base son los ficheros `.sbc` de esta carpeta; `consultas.sbq` y los
+`.sbq` de `escenarios/` son scripts de prueba. Desde el directorio del motor,
+con esta carpeta como `kb_casa_juan` (en el repositorio del grupo está en
+`data/kb_casa_juan`):
+
 ```
-uv run -m sbc data/kb_casa_juan data/kb_casa_juan/consultas.sbq
-uv run -m sbc data/kb_casa_juan data/kb_casa_juan/escenarios/1_examen_madrugon.sbq
+uv run -m sbc kb_casa_juan kb_casa_juan/consultas.sbq
+uv run -m sbc kb_casa_juan kb_casa_juan/escenarios/1_examen_madrugon.sbq
+uv run -m sbc --jsonl kb_casa_juan kb_casa_juan/escenarios/2_estudio_nocturno.sbq
+uv run -m sbc kb_casa_juan        # modo interactivo
 ```
 
 Los escenarios activan `razona si!`. También funcionan con `descubre!`
-(hacia delante) en lugar de `razona si!`.
+(hacia delante) en lugar de `razona si!`. Los escenarios 2 y 8 usan además
+`explica si!`, que muestra por stderr la cadena de razonamiento.
 
 ## Organización
 
@@ -132,12 +144,51 @@ recursivas (clases, prioridades, plantas) bajan por estructuras sin ciclos.
   a la franja, de la franja al horario nocturno o diurno, de ahí al orden de
   prioridades y al motivo que gana.
 
+## Qué se le puede preguntar y qué responde
+
+**Qué se le cuenta.** Un escenario describe un momento con hechos como estos:
+
+| Hecho | Significado |
+|---|---|
+| `colegio hora h0030` | Qué hora es (cada media hora: `h0000` ... `h2330`) |
+| `colegio estacion invierno` / `verano`, `colegio epoca examenes` | Contexto del año |
+| `juan ubicacion hab_514` | Dónde está cada persona |
+| `nico estado dormido` / `estudiando` | Qué está haciendo |
+| `sensor_mov_5 detecta movimiento` / `vacio`, `sensor_temp_514 detecta frio` / `calor`, `lavadora_1 detecta fin_ciclo` | Lo que leen los sensores |
+| `juan pide_encender luz_techo_514` (también `pide_apagar`, `pide_subir`, `pide_bajar`) | Una orden desde la app |
+| `juan paga lavadora_1`, `juan abre_con_app puerta_entrada`, `juan quiere comer`, `ana visita_a juan` | Otras acciones de las personas |
+
+**Qué se le pregunta.**
+
+| Pregunta | Qué responde |
+|---|---|
+| `D accion A?` | Todo lo que la domótica quiere hacer ahora (encender, apagar, subir, bajar...) |
+| `D encender_por M, M nombre N?` | Qué se enciende y por qué, con el motivo en castellano (igual con `apagar_por`, `subir_por`, `bajar_por`...) |
+| `D conflicto M?` | Qué motivos piden cosas contrarias sobre lo mismo |
+| `D gana M?` / `D pierde M?` / `D resultado A?` | Qué motivo se impone, cuáles ceden y qué se hace al final |
+| `D resultado_dudoso si?` | Comprobación: debe salir vacío |
+| `colegio franja F?`, `colegio periodo P?` | En qué franja y horario (diurno o nocturno) estamos |
+| `E abierto si?`, `E cerrado si?` | Qué espacios están abiertos o cerrados |
+| `P puede_controlar D?` | Qué puede manejar cada uno desde la app |
+| `R de_turno si, R nombre N?` | Quién del personal está trabajando |
+| `P notificar_por M?`, `P sugerencia E?` | Avisos y propuestas que recibe cada persona |
+| `V puede_subir S?`, `V puede_ir_a E?` | Si una visita puede subir a la habitación y adónde puede ir |
+| `C prevalece_sobre descanso?` | Qué va por delante del descanso a esta hora |
+
+**Cómo responde.** Sin `--jsonl`, cada pregunta sale como `pregunta? -> SI` o
+`-> NO`. Con `--jsonl`, una línea JSON con la consulta y todas las soluciones
+(el valor de cada variable). Con `explica si!` activado, además, por stderr
+sale el árbol de la demostración: cada objetivo con el hecho o la regla que lo
+cumple. Sin `razona si!` (o `descubre!`) solo se responde con lo escrito, y
+ninguna situación se deduce.
+
 ## Escenarios de prueba
 
 Como el motor no permite retirar hechos, cada escenario es un momento fijo
 del día; dentro de él se van añadiendo hechos (una petición, un sensor) y se
-comprueba cómo cambia la respuesta. Cada uno tiene su `_expected.jsonl` y su
-`_expected.txt`.
+comprueba cómo cambia la respuesta. Los comentarios de cada escenario dicen
+qué se espera de cada consulta; en el repositorio del grupo, cada uno tiene
+además su salida esperada en `_expected.jsonl` y `_expected.txt`.
 
 | Escenario | Hora | Qué se prueba |
 |---|---|---|
@@ -150,3 +201,41 @@ comprueba cómo cambia la respuesta. Cada uno tiene su `_expected.jsonl` y su
 | `6_visitas` | 12:00 | La madre de Juan sube, el amigo de Nico espera abajo, avisos a recepción, limpieza que espera donde alguien estudia o duerme |
 | `7_cena_invierno` | 21:00, invierno | Comedor abierto (no se propone la cafetería), un familiar que ya no puede subir, persiana desde la app, calefacción automática |
 | `8_siesta` | 16:00 | Lo mismo que el escenario 2 pero de día: Nico duerme la siesta y Juan estudia. Orden de día, la luz del techo se enciende, la persiana sube desde la app, sin aviso ni sala de estudio |
+
+## Futuro de la base y aplicabilidad
+
+**Lo que aún no se puede codificar con este motor.**
+
+- **Quedarse con el motivo más fuerte.** Hoy cada pareja de motivos se
+  resuelve por separado. Con negación («gana si nadie más fuerte pide lo
+  contrario») desaparecería la limitación de los conflictos de tres, y también
+  se podrían escribir reglas como «apagar si no hay nadie» sin depender de que
+  un sensor diga `vacio`.
+- **El paso del tiempo.** El motor no retira hechos: cada escenario es un
+  instante. Un sistema real necesitaría que los hechos caduquen (Nico se
+  despierta, Juan sale de la habitación) y volver a razonar con cada cambio.
+- **Números.** Temperaturas exactas, horas en minutos, aforos o consumo
+  eléctrico. Hoy se discretiza: franjas de media hora y sensores que dicen
+  `frio` o `calor`.
+- **Aprender costumbres.** Por ejemplo, a qué hora se acuesta de verdad cada
+  uno, en vez de escribirla como un hecho fijo.
+
+**Ampliaciones posibles con el motor actual**, solo con hechos y alguna regla:
+fines de semana y festivos con otros horarios, exámenes por persona en vez de
+una época para todo el colegio, más habitaciones y plantas, reservas de la
+sala de estudio, e incidencias de mantenimiento avisadas al conserje.
+
+**Aplicabilidad real.** El colegio ya tiene casi todo lo necesario: sensores
+de movimiento en los pasillos, termostatos, la app para entrar y pagar las
+lavadoras, y el corte del aire. La base haría de «cerebro»:
+
+1. Los sensores y la app añaden hechos (`ubicacion`, `detecta`, `pide_...`).
+2. El sistema pregunta `D resultado A?` y `D accion A?` y actúa sobre los
+   aparatos.
+3. Cuando algo no se hace, la app se lo explica al colegial con el nombre del
+   motivo (por ejemplo, «Alguien duerme en la habitación») o con la cadena de
+   `explica si!`.
+
+Como los horarios, las normas y las prioridades son hechos y no reglas, la
+dirección del colegio podría cambiarlos (otro horario de comedor, otra hora de
+silencio) sin reprogramar nada.
