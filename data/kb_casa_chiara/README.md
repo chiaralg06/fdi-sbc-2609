@@ -1,6 +1,6 @@
 # Base de conocimiento: la domótica de nuestra casa
 
-Chiara · 23 de noviembre de 2026
+Chiara Lee Gómez Álvarez · chiaralg@ucm.es
 
 ## Enfoque
 
